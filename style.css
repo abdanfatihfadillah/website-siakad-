@@ -1,0 +1,66 @@
+/* Navigasi Sidebar */
+.nav-item {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.nav-item.active {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #d4af37;
+}
+
+/* Watermark Bukti Pembayaran */
+.watermark-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.watermark-overlay span {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: rgba(185, 28, 28, 0.11);
+  text-transform: uppercase;
+  transform: rotate(-24deg);
+  white-space: nowrap;
+  border: 3px solid rgba(185, 28, 28, 0.11);
+  padding: 0.65rem 1.4rem;
+  border-radius: 0.5rem;
+}
+
+/* Optimasi Print / Download PDF */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #app-view {
+    display: block !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #receipt-card {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+}

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIAKAD — Student Academic Portal | Universitas Catur Insan Cendekia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#0a192f',
+              900: '#0f2547',
+              800: '#163360',
+              700: '#1e4278',
+              600: '#2b5494',
+              50: '#f0f4fa'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased">
+
+  <!-- ========================================================= -->
+  <!-- SPLASH / LOADING SCREEN SEBELUM LOGIN                     -->
+  <!-- ========================================================= -->
+  <div id="splash-screen" class="fixed inset-0 z-[100] bg-navy-900 text-white flex flex-col items-center justify-center p-6 transition-opacity duration-500">
+    <div class="flex flex-col items-center text-center max-w-sm w-full">
+      <div class="w-24 h-24 rounded-2xl bg-white/10 p-2 border border-white/20 shadow-lg mb-6 flex items-center justify-center">
+        <img src="assets/images.jpeg" alt="Logo Universitas Catur Insan Cendekia" class="w-full h-full object-cover rounded-xl" />
+      </div>
+      <h1 class="text-2xl font-extrabold tracking-tight">SIAKAD</h1>
+      <p class="text-sm text-blue-200 mt-1">Universitas Catur Insan Cendekia</p>
+
+      <!-- Progress Bar & Spinner -->
+      <div class="w-full mt-8">
+        <div class="h-1.5 w-full bg-white/15 rounded-full overflow-hidden">
+          <div id="splash-progress-bar" class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width: 10%;"></div>
+        </div>
+        <div class="flex items-center justify-center gap-2 mt-4 text-xs text-blue-100/90">
+          <div class="w-3.5 h-3.5 border-2 border-white/30 border-t-amber-400 rounded-full animate-spin"></div>
+          <span id="splash-status-text">Memuat portal akademik...</span>
+        </div>
+      </div>
+    </div>
+    <p class="absolute bottom-6 text-[11px] text-blue-200/70">Student Academic Portal • Tahun Akademik 2026/2027</p>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN LOGIN                                             -->
+  <!-- ========================================================= -->
+  <div id="login-view" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-200 via-slate-100 to-blue-50">
+    <div class="w-full max-w-4xl bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+      <!-- Panel Kiri: Identitas Universitas -->
+      <div class="md:col-span-5 bg-navy-900 text-white p-8 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-white/5 pointer-events-none"></div>
+        <div class="absolute top-12 -left-12 w-36 h-36 rounded-full bg-white/5 pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <div class="flex items-center gap-3 mb-8">
+            <img src="assets/images.jpeg" alt="Logo Universitas Catur Insan Cendekia" class="w-14 h-14 object-cover rounded-lg border border-white/20 shrink-0" />
+            <div>
+              <p class="text-xs uppercase tracking-widest text-blue-200 font-semibold">Universitas</p>
+              <h1 class="text-lg font-bold leading-tight">Catur Insan Cendekia</h1>
+            </div>
+          </div>
+
+          <h2 class="text-2xl font-bold leading-snug mb-3">SIAKAD</h2>
+          <p class="text-blue-100 text-sm leading-relaxed">
+            Student Academic Portal<br />
+            Sistem Informasi Akademik Mahasiswa
+          </p>
+        </div>
+
+        <div class="relative z-10 mt-10 pt-6 border-t border-white/15">
+          <p class="text-xs text-blue-200 leading-relaxed">
+            Tahun Akademik <strong>2026/2027</strong><br />
+            Semester Ganjil — Akses Resmi Mahasiswa
+          </p>
+          <p class="mt-3 text-[11px] text-amber-200/90 font-medium">
+            * Sistem simulasi untuk kebutuhan produksi visual.
+          </p>
+        </div>
+      </div>
+
+      <!-- Panel Kanan: Form Login -->
+      <div class="md:col-span-7 p-8 md:p-10 flex flex-col justify-center">
+        <div class="mb-7">
+          <h3 class="text-2xl font-bold text-navy-900">Masuk ke Portal</h3>
+          <p class="text-sm text-slate-500 mt-1">Gunakan Nomor Induk Mahasiswa (NIM) dan kata sandi Anda.</p>
+        </div>
+
+        <form id="login-form" class="space-y-5">
+          <div>
+            <label for="login-nim" class="block text-sm font-semibold text-slate-700 mb-1.5">Nomor Induk Mahasiswa (NIM)</label>
+            <div class="relative">
+              <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input
+                id="login-nim"
+                type="text"
+                value="2026XXXX"
+                placeholder="Masukkan NIM"
+                required
+                class="w-full pl-10 pr-4 py-3 text-base border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-700 focus:border-navy-700 transition"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input
+                id="login-password"
+                type="password"
+                value="••••••••"
+                placeholder="Masukkan Password"
+                required
+                class="w-full pl-10 pr-4 py-3 text-base border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-700 focus:border-navy-700 transition"
+              />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked class="rounded border-slate-300 text-navy-900 focus:ring-navy-700" />
+              <span>Ingat perangkat ini</span>
+            </label>
+            <span class="text-navy-700 font-medium">Bantuan Akademik</span>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-navy-900 hover:bg-navy-800 active:scale-[0.99] text-white font-semibold py-3.5 rounded-lg text-base transition flex items-center justify-center gap-2 shadow-sm"
+          >
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            Masuk
+          </button>
+        </form>
+
+        <div class="mt-6 p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-600 flex items-start gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-navy-700 shrink-0 mt-0.5"></i>
+          <span>Akun simulasi sudah terisi otomatis (NIM: <strong>2026XXXX</strong>). Klik <strong>Masuk</strong> untuk langsung membuka dashboard.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APLIKASI UTAMA (PORTAL SIAKAD)                            -->
+  <!-- ========================================================= -->
+  <div id="app-view" class="hidden min-h-screen flex">
+
+    <!-- Sidebar Navigasi Kiri -->
+    <aside class="no-print w-64 bg-navy-900 text-white flex flex-col shrink-0 min-h-screen sticky top-0 h-screen">
+      <!-- Brand -->
+      <div class="px-5 py-5 border-b border-white/10 flex items-center gap-3">
+        <img src="assets/images.jpeg" alt="Logo UCIC" class="w-10 h-10 object-cover rounded-lg border border-white/20 shrink-0" />
+        <div class="min-w-0">
+          <h1 class="text-base font-bold tracking-tight leading-none">SIAKAD</h1>
+          <p class="text-[11px] text-blue-200 truncate mt-1">Univ. Catur Insan Cendekia</p>
+        </div>
+      </div>
+
+      <!-- Menu Navigasi -->
+      <nav class="flex-1 px-3 py-5 space-y-1.5 overflow-y-auto">
+        <p class="px-3 text-[11px] uppercase tracking-wider text-blue-300/80 font-semibold mb-2">Menu Utama</p>
+
+        <button data-nav="dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Dashboard</span>
+        </button>
+
+        <button data-nav="billing" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition">
+          <i data-lucide="wallet" class="w-4 h-4"></i>
+          <span>Tagihan UKT</span>
+          <span id="sidebar-bill-dot" class="ml-auto w-2 h-2 rounded-full bg-red-400"></span>
+        </button>
+
+        <button data-nav="history" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition">
+          <i data-lucide="receipt" class="w-4 h-4"></i>
+          <span>Riwayat Pembayaran</span>
+        </button>
+
+        <button data-nav="receipt" id="nav-receipt-btn" class="nav-item hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition">
+          <i data-lucide="file-check-2" class="w-4 h-4"></i>
+          <span>Bukti Pembayaran</span>
+        </button>
+
+        <div class="pt-5 mt-5 border-t border-white/10">
+          <p class="px-3 text-[11px] uppercase tracking-wider text-blue-300/80 font-semibold mb-2">Kontrol Syuting</p>
+          <button id="btn-reset-sidebar" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-amber-200 hover:bg-white/10 transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Reset Simulasi</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Logout -->
+      <div class="p-3 border-t border-white/10">
+        <button id="btn-logout" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10 transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Area Konten Utama -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Topbar -->
+      <header class="no-print h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between sticky top-0 z-20">
+        <div>
+          <h2 id="topbar-title" class="text-lg font-bold text-navy-900">Dashboard Mahasiswa</h2>
+          <p class="text-xs text-slate-500">Tahun Akademik 2026/2027 • Semester 1</p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button id="btn-reset-topbar" title="Reset Simulasi ke Belum Dibayar" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-lg transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            Reset Simulasi
+          </button>
+
+          <button class="relative p-2 text-slate-500 hover:text-navy-900 hover:bg-slate-100 rounded-lg transition" aria-label="Notifikasi">
+            <i data-lucide="bell" class="w-5 h-5"></i>
+            <span id="notif-badge" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-600"></span>
+          </button>
+
+          <div class="h-8 w-px bg-slate-200"></div>
+
+          <div class="flex items-center gap-3">
+            <div class="text-right hidden sm:block">
+              <p class="text-sm font-bold text-slate-800 leading-tight">Raka</p>
+              <p class="text-xs text-slate-500 leading-tight">2026XXXX • Teknik Informatika</p>
+            </div>
+            <div class="w-9 h-9 rounded-full bg-navy-900 text-white font-bold flex items-center justify-center text-sm">
+              R
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Pages Container -->
+      <main class="flex-1 p-6 max-w-6xl w-full mx-auto">
+
+        <!-- ================= PAGE: DASHBOARD ================= -->
+        <section id="page-dashboard" class="space-y-6">
+          <!-- Banner Selamat Datang -->
+          <div class="bg-navy-900 text-white rounded-xl p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 shadow-sm">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-blue-200 font-semibold">Student Academic Portal</p>
+              <h3 class="text-2xl font-bold mt-1">Selamat datang, Raka</h3>
+              <p class="text-sm text-blue-100 mt-1">Teknik Informatika • Fakultas Teknologi Informasi • Semester 1</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="dashboard-header-badge" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-red-500/20 text-red-100 border border-red-300/30">
+                <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                UKT Belum Dibayar
+              </span>
+            </div>
+          </div>
+
+          <!-- Kartu Ringkasan -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Status Akademik -->
+            <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Status Akademik</span>
+                <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                  <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <p class="text-2xl font-bold text-slate-900">AKTIF</p>
+              <p class="text-xs text-slate-500 mt-1">Tahun Akademik 2026/2027</p>
+            </div>
+
+            <!-- Tagihan UKT -->
+            <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tagihan UKT Semester 1</span>
+                <div class="w-8 h-8 rounded-lg bg-navy-50 text-navy-900 flex items-center justify-center">
+                  <i data-lucide="banknote" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <p class="text-3xl font-extrabold text-navy-900 tracking-tight">Rp2.000.000</p>
+              <p class="text-xs text-slate-500 mt-1">Nominal resmi semester berjalan</p>
+            </div>
+
+            <!-- Status Pembayaran -->
+            <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Status Pembayaran</span>
+                <div id="dash-status-icon-wrap" class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center">
+                  <i data-lucide="clock" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <p id="dash-payment-status" class="text-2xl font-bold text-red-600">BELUM DIBAYAR</p>
+              <p id="dash-payment-sub" class="text-xs text-slate-500 mt-1">Segera lakukan pembayaran UKT</p>
+            </div>
+          </div>
+
+          <!-- Informasi Mahasiswa & Aksi Cepat -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+              <h4 class="text-base font-bold text-navy-900 mb-4 flex items-center gap-2">
+                <i data-lucide="id-card" class="w-4 h-4 text-navy-700"></i>
+                Informasi Mahasiswa
+              </h4>
+              <div class="grid grid-cols-2 gap-y-4 gap-x-6 text-sm">
+                <div>
+                  <p class="text-xs text-slate-500">Nama Lengkap</p>
+                  <p class="font-semibold text-slate-900 mt-0.5">Raka</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500">NIM</p>
+                  <p class="font-semibold text-slate-900 mt-0.5">2026XXXX</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500">Program Studi</p>
+                  <p class="font-semibold text-slate-900 mt-0.5">Teknik Informatika</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500">Fakultas</p>
+                  <p class="font-semibold text-slate-900 mt-0.5">Teknologi Informasi</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500">Semester</p>
+                  <p class="font-semibold text-slate-900 mt-0.5">1 (Ganjil)</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500">Tahun Akademik</p>
+                  <p class="font-semibold text-slate-900 mt-0.5">2026/2027</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <h4 class="text-base font-bold text-navy-900 mb-2">Akses Tagihan UKT</h4>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Periksa rincian tagihan Uang Kuliah Tunggal (UKT) Semester 1 tahun akademik 2026/2027 dan lakukan pembayaran melalui menu tagihan.
+                </p>
+              </div>
+              <div class="mt-6 flex flex-col gap-2.5">
+                <button onclick="navigateTo('billing')" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-semibold py-3 rounded-lg text-sm transition flex items-center justify-center gap-2">
+                  <i data-lucide="wallet" class="w-4 h-4"></i>
+                  Lihat Tagihan UKT
+                </button>
+                <button onclick="navigateTo('history')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-lg text-sm transition flex items-center justify-center gap-2">
+                  <i data-lucide="receipt" class="w-4 h-4"></i>
+                  Riwayat Pembayaran
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PAGE: TAGIHAN UKT ================= -->
+        <section id="page-billing" class="hidden space-y-6">
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-6 py-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-bold text-navy-900">Daftar Tagihan UKT</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Tagihan resmi mahasiswa untuk Tahun Akademik 2026/2027</p>
+              </div>
+              <span id="billing-status-pill" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-red-100 text-red-700">
+                BELUM DIBAYAR
+              </span>
+            </div>
+
+            <!-- Sorotan Nominal Utama (jelas untuk kamera) -->
+            <div class="px-6 py-6 bg-navy-50/70 border-b border-slate-200 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Tagihan UKT Semester 1</p>
+                <p class="text-4xl md:text-5xl font-extrabold text-navy-900 tracking-tight mt-1">Rp2.000.000</p>
+                <p class="text-sm text-slate-600 mt-1.5">Raka (NIM: 2026XXXX) • Teknik Informatika</p>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <button id="btn-open-detail" class="bg-navy-900 hover:bg-navy-800 text-white font-semibold px-6 py-3.5 rounded-lg text-sm transition flex items-center gap-2 shadow-sm">
+                  <i data-lucide="file-text" class="w-4 h-4"></i>
+                  Lihat Detail Tagihan
+                </button>
+                <button id="btn-view-receipt-from-billing" class="hidden bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-6 py-3.5 rounded-lg text-sm transition flex items-center gap-2 shadow-sm">
+                  <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                  Lihat Bukti Pembayaran
+                </button>
+              </div>
+            </div>
+
+            <!-- Tabel Tagihan -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <th class="px-6 py-3.5">Jenis Tagihan</th>
+                    <th class="px-6 py-3.5">Tahun Akademik</th>
+                    <th class="px-6 py-3.5">Nominal</th>
+                    <th class="px-6 py-3.5">Status</th>
+                    <th class="px-6 py-3.5 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-sm">
+                  <tr class="hover:bg-slate-50/60">
+                    <td class="px-6 py-5 font-semibold text-slate-900">UKT Semester 1</td>
+                    <td class="px-6 py-5 text-slate-600">2026/2027</td>
+                    <td class="px-6 py-5 font-extrabold text-lg text-navy-900">Rp2.000.000</td>
+                    <td class="px-6 py-5" id="billing-table-status">
+                      <span class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700">BELUM DIBAYAR</span>
+                    </td>
+                    <td class="px-6 py-5 text-right">
+                      <button id="btn-table-action" class="text-sm font-semibold text-navy-800 hover:text-navy-950 underline underline-offset-4">
+                        Lihat Detail Tagihan
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="p-4 bg-white border border-slate-200 rounded-xl text-xs text-slate-600 flex items-center gap-2.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-navy-700 shrink-0"></i>
+            <span>Pastikan nominal pembayaran sesuai dengan tagihan resmi yaitu <strong>Rp2.000.000</strong>. Sistem ini adalah simulasi visual dan tidak terhubung ke bank atau payment gateway nyata.</span>
+          </div>
+        </section>
+
+        <!-- ================= PAGE: BUKTI PEMBAYARAN ================= -->
+        <section id="page-receipt" class="hidden space-y-5">
+          <div class="no-print flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateTo('dashboard')" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-navy-900 bg-white border border-slate-300 px-4 py-2 rounded-lg transition">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              Kembali ke Dashboard
+            </button>
+            <div class="flex items-center gap-2.5">
+              <button onclick="window.print()" class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-navy-900 hover:bg-navy-800 px-4 py-2 rounded-lg transition">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                Cetak Bukti Pembayaran
+              </button>
+              <button onclick="window.print()" class="inline-flex items-center gap-2 text-sm font-semibold text-navy-900 bg-white hover:bg-slate-50 border border-navy-900 px-4 py-2 rounded-lg transition">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                Download PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Lembar Bukti Pembayaran -->
+          <div id="receipt-card" class="relative bg-white rounded-xl border border-slate-300 shadow-sm p-8 md:p-10 overflow-hidden">
+            <!-- Watermark -->
+            <div class="watermark-overlay pointer-events-none select-none">
+              <span>DOKUMEN SIMULASI — BUKAN BUKTI PEMBAYARAN ASLI</span>
+            </div>
+
+            <div class="relative z-10">
+              <!-- Kop -->
+              <div class="flex items-center justify-between pb-6 border-b-2 border-navy-900">
+                <div class="flex items-center gap-4">
+                  <img src="assets/images.jpeg" alt="Logo Universitas Catur Insan Cendekia" class="w-16 h-16 object-cover rounded-lg border border-slate-200 shrink-0" />
+                  <div>
+                    <h3 class="text-xl font-extrabold text-navy-900 tracking-tight">UNIVERSITAS CATUR INSAN CENDEKIA</h3>
+                    <p class="text-xs text-slate-600">Sistem Informasi Akademik Mahasiswa (SIAKAD)</p>
+                    <p class="text-xs text-slate-500">Biro Administrasi Keuangan &amp; Akademik</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                    BERHASIL — SIMULASI
+                  </span>
+                  <p class="text-xs text-slate-500 mt-2">No. Transaksi</p>
+                  <p id="rcpt-tx-id" class="text-sm font-mono font-bold text-slate-800">SIM-20261223-0001</p>
+                </div>
+              </div>
+
+              <div class="text-center my-6">
+                <h4 class="text-lg font-bold text-navy-900 uppercase tracking-wide">Bukti Pembayaran UKT Mahasiswa</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Tahun Akademik 2026/2027 • Semester 1</p>
+              </div>
+
+              <!-- Detail -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8 text-sm border-y border-slate-200 py-6">
+                <div>
+                  <p class="text-xs text-slate-500">Nama Mahasiswa</p>
+                  <p class="font-bold text-slate-900 mt-0.5">Raka</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500">NIM</p>
+                  <p class="font-bold text-slate-900 mt-0.5">2026XXXX</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500">Program Studi</p>
+                  <p class="font-bold text-slate-900 mt-0.5">Teknik Informatika</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500">Jenis Pembayaran</p>
+                  <p class="font-bold text-slate-900 mt-0.5">UKT Semester 1</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500">Metode Pembayaran</p>
+                  <p id="rcpt-method" class="font-bold text-slate-900 mt-0.5">Transfer Bank (SIMULASI)</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500">Tanggal Pembayaran</p>
+                  <p id="rcpt-date" class="font-bold text-slate-900 mt-0.5">-</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500">Status</p>
+                  <p class="font-bold text-emerald-700 mt-0.5">BERHASIL — SIMULASI (LUNAS)</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500">Nominal Pembayaran</p>
+                  <p class="text-2xl font-extrabold text-navy-900 mt-0.5">Rp2.000.000</p>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-xs text-slate-500">
+                <p class="max-w-md leading-relaxed">
+                  <strong>Catatan:</strong> DOKUMEN SIMULASI — BUKAN BUKTI PEMBAYARAN ASLI. Dokumen ini dibuat khusus untuk keperluan properti produksi film pendek "SELISIH".
+                </p>
+                <div class="text-right">
+                  <p>Terverifikasi secara otomatis oleh sistem simulasi</p>
+                  <p class="font-semibold text-slate-700 mt-1">Bagian Keuangan SIAKAD UCIC</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PAGE: RIWAYAT PEMBAYARAN ================= -->
+        <section id="page-history" class="hidden space-y-6">
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-6 py-5 border-b border-slate-200">
+              <h3 class="text-lg font-bold text-navy-900">Riwayat Pembayaran</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Daftar transaksi pembayaran UKT mahasiswa</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <th class="px-6 py-3.5">Tanggal</th>
+                    <th class="px-6 py-3.5">Jenis Pembayaran</th>
+                    <th class="px-6 py-3.5">Nominal</th>
+                    <th class="px-6 py-3.5">Metode</th>
+                    <th class="px-6 py-3.5">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody" class="divide-y divide-slate-200 text-sm">
+                  <!-- Diisi oleh script.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL SIMULASI PEMBAYARAN                                 -->
+  <!-- ========================================================= -->
+  <div id="payment-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Header Modal -->
+      <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
+        <div>
+          <h4 class="text-base font-bold">Detail Tagihan &amp; Pembayaran</h4>
+          <p class="text-xs text-blue-200">Simulasi Pembayaran UKT Semester 1</p>
+        </div>
+        <button id="btn-close-modal" class="p-1.5 rounded-lg hover:bg-white/15 transition" aria-label="Tutup">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Konten Form Pembayaran -->
+      <div id="modal-form-step" class="p-6 space-y-5">
+        <div class="bg-navy-50 rounded-xl p-4 border border-slate-200 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-slate-500">Total Tagihan Resmi</p>
+            <p class="text-3xl font-extrabold text-navy-900 mt-0.5">Rp2.000.000</p>
+            <p class="text-xs text-slate-600 mt-0.5">UKT Semester 1 • 2026/2027</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100 text-red-700">BELUM DIBAYAR</span>
+        </div>
+
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between">
+            <span class="text-slate-500">Nama Mahasiswa</span>
+            <span class="font-semibold text-slate-900">Raka</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">NIM</span>
+            <span class="font-semibold text-slate-900">2026XXXX</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Program Studi</span>
+            <span class="font-semibold text-slate-900">Teknik Informatika</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-800 mb-2">Pilih Metode Pembayaran (Simulasi)</label>
+          <div class="space-y-2.5">
+            <label class="flex items-center gap-3 p-3 border border-navy-700 bg-navy-50/50 rounded-lg cursor-pointer">
+              <input type="radio" name="pay-method" value="Transfer Bank (SIMULASI)" checked class="text-navy-900 focus:ring-navy-700" />
+              <i data-lucide="landmark" class="w-4 h-4 text-navy-800"></i>
+              <span class="text-sm font-medium text-slate-800">Transfer Bank (SIMULASI)</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 border border-slate-200 hover:bg-slate-50 rounded-lg cursor-pointer">
+              <input type="radio" name="pay-method" value="Virtual Account (SIMULASI)" class="text-navy-900 focus:ring-navy-700" />
+              <i data-lucide="credit-card" class="w-4 h-4 text-navy-800"></i>
+              <span class="text-sm font-medium text-slate-800">Virtual Account (SIMULASI)</span>
+            </label>
+          </div>
+        </div>
+
+        <button id="btn-confirm-payment" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 rounded-lg text-sm transition flex items-center justify-center gap-2 shadow-sm">
+          <i data-lucide="check-circle" class="w-4 h-4"></i>
+          Konfirmasi Pembayaran
+        </button>
+      </div>
+
+      <!-- Konten Loading -->
+      <div id="modal-loading-step" class="hidden p-10 flex flex-col items-center justify-center text-center">
+        <div class="w-12 h-12 border-4 border-slate-200 border-t-navy-900 rounded-full animate-spin mb-4"></div>
+        <h5 class="text-base font-bold text-navy-900">Memproses Pembayaran Simulasi...</h5>
+        <p class="text-xs text-slate-500 mt-1">Mohon tunggu sebentar, sistem sedang memverifikasi transaksi.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="no-print hidden fixed bottom-5 right-5 z-50 bg-navy-900 text-white px-4 py-3 rounded-lg shadow-lg text-sm font-medium flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-text">Pembayaran simulasi berhasil!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
