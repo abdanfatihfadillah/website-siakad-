@@ -15,7 +15,7 @@
   box-shadow: inset 3px 0 0 #d4af37;
 }
 
-/* Watermark Bukti Pembayaran */
+/* Watermark Bukti Pembayaran (Responsif) */
 .watermark-overlay {
   position: absolute;
   inset: 0;
@@ -24,18 +24,21 @@
   justify-content: center;
   z-index: 1;
   overflow: hidden;
+  padding: 1rem;
 }
 
 .watermark-overlay span {
-  font-size: 1.5rem;
+  font-size: clamp(0.7rem, 2.2vw, 1.4rem);
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: rgba(185, 28, 28, 0.11);
   text-transform: uppercase;
-  transform: rotate(-24deg);
-  white-space: nowrap;
+  transform: rotate(-22deg);
+  text-align: center;
+  white-space: normal;
+  max-width: 90%;
   border: 3px solid rgba(185, 28, 28, 0.11);
-  padding: 0.65rem 1.4rem;
+  padding: 0.5rem 1rem;
   border-radius: 0.5rem;
 }
 

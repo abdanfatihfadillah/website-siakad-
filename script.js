@@ -54,6 +54,17 @@ function showToast(message) {
   }, 3000);
 }
 
+// Sidebar Mobile Drawer
+function openSidebar() {
+  document.getElementById('sidebar').classList.remove('-translate-x-full');
+  document.getElementById('sidebar-backdrop').classList.remove('hidden');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.add('-translate-x-full');
+  document.getElementById('sidebar-backdrop').classList.add('hidden');
+}
+
 // Animasi Splash / Loading Screen sebelum masuk halaman Login
 function runSplashScreen(callback) {
   const splash = document.getElementById('splash-screen');
@@ -113,6 +124,7 @@ function navigateTo(page) {
   });
 
   document.getElementById('topbar-title').textContent = titles[page] || 'SIAKAD';
+  closeSidebar();
   lucide.createIcons();
 }
 
@@ -124,20 +136,17 @@ function renderState() {
   loginView.classList.toggle('hidden', appState.isLoggedIn);
   appView.classList.toggle('hidden', !appState.isLoggedIn);
 
-  // Dashboard
   const dashStatus = document.getElementById('dash-payment-status');
   const dashSub = document.getElementById('dash-payment-sub');
   const dashIconWrap = document.getElementById('dash-status-icon-wrap');
   const dashHeaderBadge = document.getElementById('dashboard-header-badge');
 
-  // Billing
   const billingPill = document.getElementById('billing-status-pill');
   const billingTableStatus = document.getElementById('billing-table-status');
   const btnOpenDetail = document.getElementById('btn-open-detail');
   const btnViewReceiptBilling = document.getElementById('btn-view-receipt-from-billing');
   const btnTableAction = document.getElementById('btn-table-action');
 
-  // Sidebar & Notif
   const sidebarDot = document.getElementById('sidebar-bill-dot');
   const notifBadge = document.getElementById('notif-badge');
   const navReceiptBtn = document.getElementById('nav-receipt-btn');
@@ -152,7 +161,7 @@ function renderState() {
     dashHeaderBadge.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i> UKT Lunas';
 
     billingPill.textContent = 'LUNAS';
-    billingPill.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+    billingPill.className = 'self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
     billingTableStatus.innerHTML = '<span class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">LUNAS</span>';
 
     btnOpenDetail.classList.add('hidden');
@@ -163,7 +172,6 @@ function renderState() {
     notifBadge.classList.add('hidden');
     navReceiptBtn.classList.remove('hidden');
 
-    // Bukti Pembayaran
     document.getElementById('rcpt-tx-id').textContent = appState.txId;
     document.getElementById('rcpt-method').textContent = appState.method;
     document.getElementById('rcpt-date').textContent = appState.paidAt;
@@ -177,7 +185,7 @@ function renderState() {
     dashHeaderBadge.innerHTML = '<i data-lucide="alert-circle" class="w-4 h-4"></i> UKT Belum Dibayar';
 
     billingPill.textContent = 'BELUM DIBAYAR';
-    billingPill.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-red-100 text-red-700';
+    billingPill.className = 'self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-red-100 text-red-700';
     billingTableStatus.innerHTML = '<span class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700">BELUM DIBAYAR</span>';
 
     btnOpenDetail.classList.remove('hidden');
@@ -189,12 +197,11 @@ function renderState() {
     navReceiptBtn.classList.add('hidden');
   }
 
-  // Tabel Riwayat Pembayaran
   const tbody = document.getElementById('history-tbody');
   if (appState.history.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="5" class="px-6 py-10 text-center text-slate-500 text-sm">
+        <td colspan="5" class="px-5 sm:px-6 py-10 text-center text-slate-500 text-sm">
           Belum ada riwayat pembayaran yang tercatat.
         </td>
       </tr>
@@ -202,11 +209,11 @@ function renderState() {
   } else {
     tbody.innerHTML = appState.history.map((item) => `
       <tr class="hover:bg-slate-50">
-        <td class="px-6 py-4 text-slate-700">${item.date}</td>
-        <td class="px-6 py-4 font-semibold text-slate-900">${item.type}</td>
-        <td class="px-6 py-4 font-bold text-navy-900">${item.amount}</td>
-        <td class="px-6 py-4 text-slate-600">${item.method}</td>
-        <td class="px-6 py-4">
+        <td class="px-5 sm:px-6 py-4 text-slate-700">${item.date}</td>
+        <td class="px-5 sm:px-6 py-4 font-semibold text-slate-900">${item.type}</td>
+        <td class="px-5 sm:px-6 py-4 font-bold text-navy-900">${item.amount}</td>
+        <td class="px-5 sm:px-6 py-4 text-slate-600">${item.method}</td>
+        <td class="px-5 sm:px-6 py-4">
           <span class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">${item.status}</span>
         </td>
       </tr>
@@ -243,11 +250,15 @@ function resetSimulation() {
 document.addEventListener('DOMContentLoaded', () => {
   lucide.createIcons();
 
-  // Jalankan loading screen sebelum masuk halaman Login / Dashboard
   runSplashScreen(() => {
     renderState();
     if (appState.isLoggedIn) navigateTo('dashboard');
   });
+
+  // Sidebar Mobile
+  document.getElementById('btn-open-sidebar').addEventListener('click', openSidebar);
+  document.getElementById('btn-close-sidebar').addEventListener('click', closeSidebar);
+  document.getElementById('sidebar-backdrop').addEventListener('click', closeSidebar);
 
   // Login
   document.getElementById('login-form').addEventListener('submit', (e) => {
@@ -262,6 +273,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-logout').addEventListener('click', () => {
     appState.isLoggedIn = false;
     saveState();
+    closeSidebar();
     renderState();
   });
 
